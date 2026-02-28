@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://73476beeelqf"]
+
+[ext_resource type="Script" uid="uid://cyopxehs4mot6" path="res://Script/Player.cs" id="1_y8w33"]
+[ext_resource type="Texture2D" uid="uid://b7iqjj2tkv2qh" path="res://Scene/robot1_machine.png" id="2_xa75v"]
+[ext_resource type="Script" uid="uid://dbmld788k47vb" path="res://Script/GameManager.cs" id="3_jvxg0"]
+[ext_resource type="PackedScene" uid="uid://dasx4k04k11yk" path="res://Scene/enemy.tscn" id="4_mud5u"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y8w33"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurt"]
+radius = 22.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1358311051 groups=["Player"]]
+position = Vector2(0, -2)
+motion_mode = 1
+script = ExtResource("1_y8w33")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1773490850]
+texture = ExtResource("2_xa75v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=900279846]
+shape = SubResource("CircleShape2D_y8w33")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1633963598]
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=361508557]
+position = Vector2(30, 0)
+
+[node name="GameManager" type="Node" parent="." unique_id=1437295900]
+script = ExtResource("3_jvxg0")
+EnemyScene = ExtResource("4_mud5u")
+
+[node name="HurtArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="HurtShape" type="CollisionShape2D" parent="HurtArea"]
+shape = SubResource("CircleShape2D_hurt")

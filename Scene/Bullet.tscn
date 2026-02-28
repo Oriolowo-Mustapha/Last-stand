@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dx13m5oql51ao"]
+
+[ext_resource type="Script" uid="uid://jp6htxmbfacv" path="res://Script/Bullet.cs" id="1_hofi5"]
+[ext_resource type="Texture2D" uid="uid://ddtfpfqrmpgka" path="res://Scene/weapon_gun.png" id="2_ei6by"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rtl8c"]
+radius = 5.0
+height = 20.0
+
+[node name="Bullet" type="Area2D" unique_id=866315229]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_hofi5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=432794714]
+rotation = 1.5707964
+texture = ExtResource("2_ei6by")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=300638442]
+shape = SubResource("CapsuleShape2D_rtl8c")
