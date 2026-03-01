@@ -10,7 +10,6 @@ public partial class EnemyBullet : Area2D
     {
         BodyEntered += OnBodyEntered;
 
-        // Draw a red circle as the bullet visual
         var sprite = GetNode<Sprite2D>("Sprite");
         var img = Image.CreateEmpty(16, 16, false, Image.Format.Rgba8);
         for (int x = 0; x < 16; x++)

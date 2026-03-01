@@ -9,16 +9,12 @@ public partial class Background : Node2D
 
     public override void _Draw()
     {
-        // Draw background fill
         DrawRect(new Rect2(-GridExtent, -GridExtent, GridExtent * 2, GridExtent * 2), _bgColor);
-
-        // Draw vertical grid lines
         for (int x = -GridExtent; x <= GridExtent; x += GridSize)
         {
             DrawLine(new Vector2(x, -GridExtent), new Vector2(x, GridExtent), _lineColor, 1.0f);
         }
 
-        // Draw horizontal grid lines
         for (int y = -GridExtent; y <= GridExtent; y += GridSize)
         {
             DrawLine(new Vector2(-GridExtent, y), new Vector2(GridExtent, y), _lineColor, 1.0f);

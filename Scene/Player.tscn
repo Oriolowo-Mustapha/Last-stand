@@ -20,6 +20,7 @@ script = ExtResource("1_y8w33")
 texture = ExtResource("2_xa75v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=900279846]
+position = Vector2(-31, 85)
 shape = SubResource("CircleShape2D_y8w33")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1633963598]
@@ -31,9 +32,9 @@ position = Vector2(30, 0)
 script = ExtResource("3_jvxg0")
 EnemyScene = ExtResource("4_mud5u")
 
-[node name="HurtArea" type="Area2D" parent="."]
+[node name="HurtArea" type="Area2D" parent="." unique_id=1095110331]
 collision_layer = 0
 collision_mask = 2
 
-[node name="HurtShape" type="CollisionShape2D" parent="HurtArea"]
+[node name="HurtShape" type="CollisionShape2D" parent="HurtArea" unique_id=1758374191]
 shape = SubResource("CircleShape2D_hurt")

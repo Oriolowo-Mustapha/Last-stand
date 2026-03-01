@@ -22,7 +22,6 @@ public partial class SoundManager : Node
         _enemyDeathPlayer.Stream = GenerateDeathSound();
         _bgMusicPlayer.Stream = GenerateBgMusic();
 
-        // Start background music
         _bgMusicPlayer.Finished += () => _bgMusicPlayer.Play();
         _bgMusicPlayer.Play();
     }
@@ -50,19 +49,18 @@ public partial class SoundManager : Node
         _bgMusicPlayer.Stop();
     }
 
-    // Short punchy shoot sound
     private AudioStreamWav GenerateShootSound()
     {
         int sampleRate = 22050;
         float duration = 0.1f;
         int numSamples = (int)(sampleRate * duration);
-        byte[] data = new byte[numSamples * 2]; // 16-bit
+        byte[] data = new byte[numSamples * 2]; 
 
         for (int i = 0; i < numSamples; i++)
         {
             float t = (float)i / sampleRate;
-            float envelope = 1f - (t / duration); // decay
-            float freq = 800f - (t * 4000f); // pitch drops
+            float envelope = 1f - (t / duration); 
+            float freq = 800f - (t * 4000f); 
             float sample = Mathf.Sin(t * freq * Mathf.Tau) * envelope * 0.5f;
             // Add noise
             sample += (GD.Randf() - 0.5f) * envelope * 0.3f;
@@ -80,7 +78,6 @@ public partial class SoundManager : Node
         return stream;
     }
 
-    // Explosion-like death sound
     private AudioStreamWav GenerateDeathSound()
     {
         int sampleRate = 22050;
@@ -110,11 +107,11 @@ public partial class SoundManager : Node
         return stream;
     }
 
-    // Simple looping background beat
+
     private AudioStreamWav GenerateBgMusic()
     {
         int sampleRate = 22050;
-        float duration = 4.0f; // 4 second loop
+        float duration = 4.0f; 
         int numSamples = (int)(sampleRate * duration);
         byte[] data = new byte[numSamples * 2];
 
@@ -145,7 +142,6 @@ public partial class SoundManager : Node
                 sample += (GD.Randf() - 0.5f) * env * 0.15f;
             }
 
-            // Subtle bass line
             int beatNum = (int)(t / beatDuration) % 4;
             float[] bassNotes = { 55f, 55f, 73.4f, 65.4f };
             sample += Mathf.Sin(t * bassNotes[beatNum] * Mathf.Tau) * 0.1f;
